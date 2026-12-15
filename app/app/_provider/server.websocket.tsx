@@ -41,6 +41,7 @@ export const ServerWebsocketProvider : React.FC<ServerWebsocketProviderProps> = 
             reconnectionDelay: 1000,
             reconnectionAttempts: 5,
             autoConnect: true,
+            auth: (cb) => cb({ token: localStorage.getItem('token') }),
             forceNew: false
         });
 
