@@ -1,3 +1,7 @@
+# Stratyix client
+
+> Part of **Stratyix**. How all services fit together, how to run them locally, and how to deploy to Lightsail (MongoDB Atlas) is in [`RUNNING.md` in ggomruk_api_server](https://github.com/ggomruk/ggomruk_api_server/blob/feat/stock-integration/RUNNING.md).
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
