@@ -1,4 +1,5 @@
 import axiosInstance from './axios';
+import { unwrap } from './unwrap';
 
 // Types matching the server OnChain module schemas
 export type BlockchainType = 'bitcoin' | 'ethereum';
@@ -113,63 +114,63 @@ const BASE_URL = '/onchain';
 export const onchainService = {
   // === TRANSACTIONS ===
   getTransactions: async (query: GetTransactionsQuery = {}): Promise<PaginatedTransactionsResponse> => {
-    const response = await axiosInstance.get<{ data: PaginatedTransactionsResponse }>(`${BASE_URL}/transactions`, { params: query });
-    return response.data.data;
+    const response = await axiosInstance.get(`${BASE_URL}/transactions`, { params: query });
+    return unwrap(response.data);
   },
 
   getLatestTransactions: async (limit: number = 20): Promise<WhaleTransaction[]> => {
-    const response = await axiosInstance.get<{ data: WhaleTransaction[] }>(`${BASE_URL}/transactions/latest`, { params: { limit } });
-    return response.data.data;
+    const response = await axiosInstance.get(`${BASE_URL}/transactions/latest`, { params: { limit } });
+    return unwrap(response.data);
   },
 
   getTransactionByHash: async (txHash: string): Promise<WhaleTransaction> => {
-    const response = await axiosInstance.get<{ data: WhaleTransaction }>(`${BASE_URL}/transactions/${txHash}`);
-    return response.data.data;
+    const response = await axiosInstance.get(`${BASE_URL}/transactions/${txHash}`);
+    return unwrap(response.data);
   },
 
   // === WALLETS ===
   getKnownWallets: async (blockchain?: BlockchainType): Promise<WhaleWallet[]> => {
-    const response = await axiosInstance.get<{ data: WhaleWallet[] }>(`${BASE_URL}/wallets/known`, { params: { blockchain } });
-    return response.data.data;
+    const response = await axiosInstance.get(`${BASE_URL}/wallets/known`, { params: { blockchain } });
+    return unwrap(response.data);
   },
 
   getWallet: async (address: string, blockchain?: BlockchainType): Promise<WhaleWallet> => {
-    const response = await axiosInstance.get<{ data: WhaleWallet }>(`${BASE_URL}/wallets/${address}`, { params: { blockchain } });
-    return response.data.data;
+    const response = await axiosInstance.get(`${BASE_URL}/wallets/${address}`, { params: { blockchain } });
+    return unwrap(response.data);
   },
 
   getWalletHistory: async (address: string, params: { blockchain?: BlockchainType; limit?: number } = {}): Promise<WhaleTransaction[]> => {
-    const response = await axiosInstance.get<{ data: WhaleTransaction[] }>(`${BASE_URL}/wallets/${address}/history`, { params });
-    return response.data.data;
+    const response = await axiosInstance.get(`${BASE_URL}/wallets/${address}/history`, { params });
+    return unwrap(response.data);
   },
 
   // === EXCHANGE FLOWS ===
   getExchangeFlows: async (exchange: string, hours: number = 24, blockchain?: BlockchainType): Promise<ExchangeFlowResponse> => {
-    const response = await axiosInstance.get<{ data: ExchangeFlowResponse }>(`${BASE_URL}/exchange-flows`, { 
+    const response = await axiosInstance.get(`${BASE_URL}/exchange-flows`, { 
       params: { exchange, hours, blockchain } 
     });
-    return response.data.data;
+    return unwrap(response.data);
   },
 
   // === STATS ===
   getStats: async (hours: number = 24): Promise<OnChainStatsResponse> => {
-    const response = await axiosInstance.get<{ data: OnChainStatsResponse }>(`${BASE_URL}/stats`, { params: { hours } });
-    return response.data.data;
+    const response = await axiosInstance.get(`${BASE_URL}/stats`, { params: { hours } });
+    return unwrap(response.data);
   },
 
   // === WATCHLIST ===
   getWatchlist: async () => {
-    const response = await axiosInstance.get<{ data: unknown[] }>(`${BASE_URL}/watchlist`);
-    return response.data.data;
+    const response = await axiosInstance.get(`${BASE_URL}/watchlist`);
+    return unwrap(response.data);
   },
 
   addToWatchlist: async (address: string, blockchain: BlockchainType, nickname?: string) => {
-    const response = await axiosInstance.post<{ data: unknown }>(`${BASE_URL}/watchlist`, { 
+    const response = await axiosInstance.post(`${BASE_URL}/watchlist`, { 
       address, 
       blockchain,
       nickname 
     });
-    return response.data.data;
+    return unwrap(response.data);
   },
 
   removeFromWatchlist: async (id: string) => {

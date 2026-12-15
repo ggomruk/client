@@ -76,7 +76,7 @@ const Navbar = () => {
                   </div>
                   <span className={styles.username}>{user.username}</span>
                 </div>
-                <button onClick={logout} className={styles.logoutBtn}>
+                <button onClick={logout} className={styles.logoutBtn} aria-label="Log out" title="Log out">
                   <LogoutIcon />
                 </button>
               </>
@@ -88,6 +88,8 @@ const Navbar = () => {
         <button 
           className={styles.mobileMenuBtn}
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
         >
           {isOpen ? <CloseIcon /> : <MenuIcon />}
         </button>

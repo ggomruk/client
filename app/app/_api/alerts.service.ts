@@ -1,5 +1,6 @@
 // API service for alerts features
 import axios from 'axios';
+import { unwrap } from './unwrap';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
 
@@ -62,7 +63,7 @@ class AlertsService {
       dto,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 
   async getUserAlerts(): Promise<Alert[]> {
@@ -70,7 +71,7 @@ class AlertsService {
       `${API_BASE_URL}/alerts`,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 
   async getActiveAlerts(): Promise<Alert[]> {
@@ -78,7 +79,7 @@ class AlertsService {
       `${API_BASE_URL}/alerts/active`,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 
   async getAlertStats(): Promise<AlertStats> {
@@ -86,7 +87,7 @@ class AlertsService {
       `${API_BASE_URL}/alerts/stats`,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 
   async getCurrentPrice(symbol: string): Promise<{ symbol: string; price: number; timestamp: Date }> {
@@ -94,7 +95,7 @@ class AlertsService {
       `${API_BASE_URL}/alerts/price/${symbol}`,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 
   async cancelAlert(alertId: string): Promise<{ success: boolean; message: string }> {
@@ -103,7 +104,7 @@ class AlertsService {
       {},
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 
   async deleteAlert(alertId: string): Promise<{ success: boolean; message: string }> {
@@ -111,7 +112,7 @@ class AlertsService {
       `${API_BASE_URL}/alerts/${alertId}`,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 }
 

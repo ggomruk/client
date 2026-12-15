@@ -1,5 +1,6 @@
 // API service for optimizer features
 import axios from 'axios';
+import { unwrap } from './unwrap';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
 
@@ -78,7 +79,7 @@ class OptimizerService {
       dto,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 
   async getOptimizationStatus(optimizationId: string): Promise<OptimizationResult> {
@@ -86,14 +87,14 @@ class OptimizerService {
       `${API_BASE_URL}/optimizer/optimize/${optimizationId}`,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
   async getOptimizations(): Promise<OptimizationResult[]> {
     const response = await axios.get(
       `${API_BASE_URL}/optimizer/optimizations`,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
   async compareStrategies(dto: CompareStrategiesDTO): Promise<any> {
     const response = await axios.post(
@@ -101,7 +102,7 @@ class OptimizerService {
       dto,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 
   async walkForwardAnalysis(dto: WalkForwardDTO): Promise<{ analysisId: string }> {
@@ -110,7 +111,7 @@ class OptimizerService {
       dto,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 
   async getWalkForwardResults(analysisId: string): Promise<any> {
@@ -118,7 +119,7 @@ class OptimizerService {
       `${API_BASE_URL}/optimizer/walk-forward/${analysisId}`,
       this.getAuthHeader()
     );
-    return response.data;
+    return unwrap(response.data);
   }
 }
 

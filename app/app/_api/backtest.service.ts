@@ -85,12 +85,14 @@ export const backtestService = {
   getDetail: async (id: string): Promise<BacktestHistoryItem | null> => {
     try {
       const response = await axiosInstance.get<GeneralResponse<any>>(`/backtest/${id}`);
-      const item = response.data.payload;
-      if (!item) return null;
+      const payload = response.data.payload;
+      if (!payload) return null;
+      // Backtests without a result yet come back as { status, message, backtest }
+      const item = payload.backtest ?? payload;
       return {
          ...item,
          // Ensure ID is present (backend returns uid in document root)
-         id: item.id || item.uid,
+         id: item.id || item.uid || id,
          symbol: item.symbol || item.backtestParams?.symbol || 'Unknown',
          strategy: item.strategy || item.backtestParams?.strategyName || 'Unknown',
          date: item.date || item.createdAt || new Date().toISOString(),

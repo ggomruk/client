@@ -8,6 +8,8 @@ import { backtestService } from "../_api/backtest.service";
 import axiosInstance from "../_api/axios";
 import { useToast } from "../_contexts/ToastContext";
 
+const LOWER_IS_BETTER = new Set(['max_drawdown']);
+
 interface Backtest {
   id: string;
   name: string;
@@ -120,8 +122,11 @@ export default function ComparePage() {
 
       // Calculate ranks
       selectedMetrics.forEach(metric => {
+        // Drawdown is a loss magnitude: smaller is better. Every other metric: larger is better.
+        const lowerIsBetter = LOWER_IS_BETTER.has(metric.id);
         const sorted = [...comparisonResults].sort((a, b) => {
-          return b.metrics[metric.id] - a.metrics[metric.id];
+          const diff = b.metrics[metric.id] - a.metrics[metric.id];
+          return lowerIsBetter ? -diff : diff;
         });
         
         sorted.forEach((res, idx) => {
