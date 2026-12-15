@@ -73,9 +73,40 @@ export const ServerWebsocketProvider : React.FC<ServerWebsocketProviderProps> = 
             console.log('✅ Subscribed to backtest updates:', data);
         });
 
+        // Socket identity is fixed at handshake time, so an expired/missing token
+        // leaves the socket unauthenticated. Reconnect (the auth callback re-reads
+        // localStorage) at most once per distinct token value.
+        let lastRetriedToken: string | null | undefined = undefined;
+        const reconnectWithFreshToken = (reason: string): boolean => {
+            const current = localStorage.getItem('token');
+            if (lastRetriedToken === current) return false;
+            lastRetriedToken = current;
+            console.log(`🔄 Reconnecting websocket with current token (${reason})`);
+            _socket.disconnect().connect();
+            return true;
+        };
+
         _socket.on('error', (error) => {
             console.error('❌ WebSocket error:', error);
+            if (error?.message === 'Authentication required') {
+                if (!reconnectWithFreshToken('authentication required')) {
+                    console.warn(
+                        '⚠️ Websocket authentication failed after retry; real-time backtest progress will not be delivered until you sign in again or the token refreshes.',
+                    );
+                }
+            }
         });
+
+        // Token refreshed elsewhere in the app (axios interceptor) or in another tab
+        const onTokenRefreshed = () => {
+            lastRetriedToken = undefined;
+            reconnectWithFreshToken('token refreshed');
+        };
+        const onStorage = (e: StorageEvent) => {
+            if (e.key === 'token') onTokenRefreshed();
+        };
+        window.addEventListener('auth:token-refreshed', onTokenRefreshed);
+        window.addEventListener('storage', onStorage);
 
         _socket.on('connect_error', (error) => {
             console.error('❌ Connection error:', error.message);
@@ -87,6 +118,8 @@ export const ServerWebsocketProvider : React.FC<ServerWebsocketProviderProps> = 
         setTimeout(() => setSocket(_socket), 0);
 
         return () => {
+            window.removeEventListener('auth:token-refreshed', onTokenRefreshed);
+            window.removeEventListener('storage', onStorage);
             if (user) {
                 _socket.emit('backtest:unsubscribe', { userId: user.userId });
             }

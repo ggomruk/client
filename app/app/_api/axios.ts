@@ -95,6 +95,8 @@ axiosInstance.interceptors.response.use(
                     
                     // Store new access token
                     localStorage.setItem('token', newAccessToken);
+                    // Let the websocket provider re-authenticate with the new token
+                    window.dispatchEvent(new Event('auth:token-refreshed'));
                     
                     // Update authorization header
                     originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
