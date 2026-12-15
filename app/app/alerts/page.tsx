@@ -2,13 +2,15 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { alertsService, CreateAlertDTO, Alert, AlertType, AlertStatus } from '../_api/alerts.service';
-import { io, Socket } from 'socket.io-client';
+import { useServerWebsocket } from '../_provider/server.websocket';
 
 export default function AlertsPage() {
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [stats, setStats] = useState({ total: 0, active: 0, triggered: 0, cancelled: 0 });
   const [loading, setLoading] = useState(true);
-  const [socket, setSocket] = useState<Socket | null>(null);
+  // Shared, authenticated socket owned by ServerWebsocketProvider (it also
+  // handles the user subscription and token refresh reconnects).
+  const { socket } = useServerWebsocket();
   const [showCreateForm, setShowCreateForm] = useState(false);
 
   const [formData, setFormData] = useState<CreateAlertDTO>({
@@ -38,19 +40,15 @@ export default function AlertsPage() {
     }
   }, []);
 
-  const setupWebSocket = useCallback(() => {
-    const userId = localStorage.getItem('userId');
-    if (!userId) return;
+  useEffect(() => {
+    loadAlerts();
+    loadStats();
+  }, [loadAlerts, loadStats]);
 
-    const wsUrl = process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:3001';
-    const newSocket = io(`${wsUrl}/ws`, {
-      path: '/socket.io/',
-      transports: ['websocket', 'polling'],
-    });
+  useEffect(() => {
+    if (!socket) return;
 
-    newSocket.emit('backtest:subscribe', { userId });
-
-    newSocket.on('alert:triggered', (data: any) => {
+    const onAlertTriggered = (data: { message?: string; symbol: string; currentPrice: number }) => {
       // Show browser notification
       if ('Notification' in window && Notification.permission === 'granted') {
         new Notification(data.message || 'Price Alert Triggered!', {
@@ -62,23 +60,13 @@ export default function AlertsPage() {
       // Reload alerts
       loadAlerts();
       loadStats();
-    });
-
-    setSocket(newSocket);
-  }, [loadAlerts, loadStats]);
-
-  useEffect(() => {
-    loadAlerts();
-    loadStats();
-    setupWebSocket();
-
-    return () => {
-      if (socket) {
-        socket.disconnect();
-      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loadAlerts, loadStats, setupWebSocket]);
+
+    socket.on('alert:triggered', onAlertTriggered);
+    return () => {
+      socket.off('alert:triggered', onAlertTriggered);
+    };
+  }, [socket, loadAlerts, loadStats]);
 
   const handleCreateAlert = async (e: React.FormEvent) => {
     e.preventDefault();
