@@ -39,7 +39,7 @@ export function Toast({ message, type = "success", onClose, duration = 3000 }: T
       }`}
     >
       <div className={`glass rounded-lg p-4 pr-12 flex items-center gap-3 min-w-[300px] shadow-2xl`}>
-        <div className={`bg-gradient-to-r ${colors[type]} p-1 rounded-full text-white`}>
+        <div className={`bg-linear-to-r ${colors[type]} p-1 rounded-full text-white`}>
           {icons[type]}
         </div>
         <p className="text-[#fafafa] text-sm font-medium">{message}</p>

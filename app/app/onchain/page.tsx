@@ -274,7 +274,7 @@ export default function OnchainPage() {
             <h1 className="text-[30px] font-bold gradient-text leading-[36px] flex items-center gap-3">
               🐋 Whale Tracker
               {!isPremium && (
-                <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white">
+                <Badge className="bg-linear-to-r from-purple-500 to-pink-500 text-white">
                   <Crown className="w-3 h-3 mr-1" />
                   Premium Feature
                 </Badge>
@@ -470,7 +470,7 @@ export default function OnchainPage() {
       {!isPremium && (
         <Card 
           variant="gradient" 
-          className="mt-8 p-6 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/30"
+          className="mt-8 p-6 bg-linear-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/30"
         >
           <div className="flex items-center justify-between">
             <div>
@@ -482,7 +482,7 @@ export default function OnchainPage() {
                 Get 90-day history, custom watchlists, Telegram alerts, and more
               </p>
             </div>
-            <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
+            <Button className="bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
               Upgrade Now
             </Button>
           </div>

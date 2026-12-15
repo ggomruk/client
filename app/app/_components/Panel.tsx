@@ -75,7 +75,7 @@ const Panel = () => {
         <div className="card w-full flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 animate-slide-in">
             <div className="relative flex items-center justify-start w-full sm:w-auto">
 
-                <div className="bg-white rounded-md w-9 h-9 flex items-center justify-center mr-2.5 flex-shrink-0">
+                <div className="bg-white rounded-md w-9 h-9 flex items-center justify-center mr-2.5 shrink-0">
                     <Image src={`./images/${symbol.slice(0, -4).toLocaleLowerCase()}.svg`} width={24} height={24} alt='Symbol Icon' className="w-6 h-6" />
                 </div>
 

@@ -135,7 +135,7 @@ export function HistoryPage() {
         {/* Page Header */}
         <div className="mb-8 animate-fadeIn">
           <div className="flex items-center gap-4 mb-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-[#7c3aed] to-[#06b6d4] rounded-xl flex items-center justify-center animate-float shadow-lg">
+            <div className="w-12 h-12 bg-linear-to-br from-[#7c3aed] to-[#06b6d4] rounded-xl flex items-center justify-center animate-float shadow-lg">
               <Clock className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
@@ -160,7 +160,7 @@ export function HistoryPage() {
             onClick={() => setActiveFilter("all")}
             className={`px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300
               ${activeFilter === "all" 
-                ? "bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] text-white shadow-lg scale-105" 
+                ? "bg-linear-to-r from-[#7c3aed] to-[#06b6d4] text-white shadow-lg scale-105" 
                 : "bg-[#27272a] text-[#a1a1aa] hover:bg-[#3f3f46] hover:text-[#fafafa]"}`}
           >
             All
@@ -237,7 +237,7 @@ export function HistoryPage() {
                     </div>
                     <div className="h-2 bg-[#27272a] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-blue-500 to-blue-400 transition-all duration-300 animate-shimmer"
+                        className="h-full bg-linear-to-r from-blue-500 to-blue-400 transition-all duration-300 animate-shimmer"
                         style={{ width: `${backtest.progress}%` }}
                       ></div>
                     </div>

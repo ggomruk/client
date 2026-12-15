@@ -180,7 +180,7 @@ export default function ComparePage() {
           <Card variant="glass" className="p-6 animate-slideIn">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold text-[#fafafa]">Select Backtests</h3>
-              <span className="px-3 py-1 bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] text-white text-xs rounded-full font-semibold">
+              <span className="px-3 py-1 bg-linear-to-r from-[#7c3aed] to-[#06b6d4] text-white text-xs rounded-full font-semibold">
                 {selectedCount} Selected
               </span>
             </div>
@@ -198,7 +198,7 @@ export default function ComparePage() {
                   onClick={() => toggleBacktest(backtest.id)}
                   className={`w-full p-4 rounded-lg border transition-all duration-300 text-left
                     ${backtest.selected
-                      ? "bg-gradient-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 border-[#7c3aed] shadow-lg"
+                      ? "bg-linear-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 border-[#7c3aed] shadow-lg"
                       : "bg-[#27272a] border-[#3f3f46] hover:border-[#7c3aed]/50"
                     }`}
                   style={{ animationDelay: `${index * 50}ms` }}
@@ -229,7 +229,7 @@ export default function ComparePage() {
           <Card variant="glass" className="p-6 animate-slideIn" style={{ animationDelay: "100ms" }}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold text-[#fafafa]">Select Metrics</h3>
-              <span className="px-3 py-1 bg-gradient-to-r from-[#06b6d4] to-[#7c3aed] text-white text-xs rounded-full font-semibold">
+              <span className="px-3 py-1 bg-linear-to-r from-[#06b6d4] to-[#7c3aed] text-white text-xs rounded-full font-semibold">
                 {selectedMetrics.length} Selected
               </span>
             </div>
@@ -241,7 +241,7 @@ export default function ComparePage() {
                   onClick={() => toggleMetric(metric.id)}
                   className={`w-full p-4 rounded-lg border transition-all duration-300 text-left
                     ${metric.selected
-                      ? "bg-gradient-to-r from-[#06b6d4]/20 to-[#7c3aed]/20 border-[#06b6d4] shadow-lg"
+                      ? "bg-linear-to-r from-[#06b6d4]/20 to-[#7c3aed]/20 border-[#06b6d4] shadow-lg"
                       : "bg-[#27272a] border-[#3f3f46] hover:border-[#06b6d4]/50"
                     }`}
                   style={{ animationDelay: `${index * 50}ms` }}
@@ -288,7 +288,7 @@ export default function ComparePage() {
           <div className="mt-8 space-y-6 animate-fadeIn">
             {/* Best Overall Card */}
             <Card variant="glass" className="p-8 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-3xl"></div>
+              <div className="absolute top-0 right-0 w-96 h-96 bg-linear-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-3xl"></div>
               
               <div className="relative z-10 flex items-center gap-6">
                 <Trophy className="w-16 h-16 text-yellow-400 animate-float" />
@@ -327,7 +327,7 @@ export default function ComparePage() {
                       <tr
                         key={result.backtestId}
                         className={`border-b border-[#3f3f46] hover:bg-[#27272a]/50 transition-colors
-                          ${index === 0 ? "bg-gradient-to-r from-yellow-500/10 to-orange-500/10" : ""}`}
+                          ${index === 0 ? "bg-linear-to-r from-yellow-500/10 to-orange-500/10" : ""}`}
                       >
                         <td className="py-4 px-4">
                           <p className="text-[#fafafa] font-semibold">{result.name}</p>

@@ -152,7 +152,7 @@ export default function AlertsPage() {
           </h1>
           <button
             onClick={() => setShowCreateForm(!showCreateForm)}
-            className="px-4 py-2 bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
+            className="px-4 py-2 bg-linear-to-r from-[#7c3aed] to-[#06b6d4] text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
           >
             {showCreateForm ? 'Cancel' : '+ Create Alert'}
           </button>
@@ -236,7 +236,7 @@ export default function AlertsPage() {
 
           <button
             type="submit"
-            className="w-full px-4 py-2 bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
+            className="w-full px-4 py-2 bg-linear-to-r from-[#7c3aed] to-[#06b6d4] text-white font-semibold rounded-lg hover:opacity-90 transition-opacity"
           >
             Create Alert
           </button>

@@ -103,7 +103,7 @@ export default function HistoryPage() {
       {/* Header Section */}
       <div className="flex flex-col xl:flex-row justify-between items-start xl:items-end gap-6 border-b border-zinc-800 pb-6">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center shadow-lg shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-linear-to-br from-violet-600 to-cyan-500 flex items-center justify-center shadow-lg shrink-0">
              <LayoutGrid className="text-white w-6 h-6" />
           </div>
           <div>

@@ -70,8 +70,8 @@ export function ActiveStaking({ recentBacktest }: ActiveStrategyProps) {
         /* Main Strategy Card with Real Data */
         <div className="bg-[#18181b] rounded-3xl p-6 md:p-8 mb-6 border border-[#27272a] hover:border-[#7c3aed]/30 transition-all relative overflow-hidden group">
             {/* Background Gradient */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#7c3aed]/10 to-[#06b6d4]/10 rounded-full blur-3xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-[#06b6d4]/10 to-transparent rounded-full blur-3xl"></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-linear-to-br from-[#7c3aed]/10 to-[#06b6d4]/10 rounded-full blur-3xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-linear-to-tr from-[#06b6d4]/10 to-transparent rounded-full blur-3xl"></div>
             
             {/* Last Update */}
             <div className="flex items-center gap-2 text-xs text-[#a1a1aa] mb-4 relative z-10">

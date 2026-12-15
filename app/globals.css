@@ -1,9 +1,25 @@
-@import './styles/animations.css';
-@import './styles/figma-theme.css';
+@import './styles/animations.css' layer(base);
+@import './styles/figma-theme.css' layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@config '../tailwind.config.ts';
+
+/* Tailwind v3 defaults that v4 changed */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 @layer base {
   :root {
@@ -46,92 +62,94 @@
   }
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-  
-  /* TradingView-inspired Palette */
-  /* Primary Colors (Deep Blue/Navy) */
-  --primary-50: #0d1117;      /* Deep background */
-  --primary-100: #161b22;     /* Card background */
-  --primary-200: #21262d;     /* Hover states */
-  --primary-300: #30363d;     /* Borders */
-  --primary-400: #2f81f7;     /* Brand blue */
-  --primary-500: #58a6ff;     /* Light blue */
-  
-  /* Secondary Colors (Accent) */
-  --secondary-400: #3fb950;   /* Success green */
-  --secondary-500: #56d364;   /* Light green */
-  --secondary-600: #7ee787;   /* Bright green */
-  
-  /* Tertiary Colors (Purple accent) */
-  --tertiary-400: #a371f7;
-  --tertiary-500: #bc8cff;
-  
-  /* Status Colors */
-  --success: #3fb950;
-  --error: #f85149;
-  --warning: #d29922;
-  --info: #2f81f7;
-  
-  /* Text Colors */
-  --text-primary: #e6edf3;
-  --text-secondary: #8b949e;
-  --text-tertiary: #6e7681;
-}
-
-@media (prefers-color-scheme: light) {
+@layer utilities {
   :root {
-    --background: #1c201c;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #171717;
+
+    /* TradingView-inspired Palette */
+    /* Primary Colors (Deep Blue/Navy) */
+    --primary-50: #0d1117; /* Deep background */
+    --primary-100: #161b22; /* Card background */
+    --primary-200: #21262d; /* Hover states */
+    --primary-300: #30363d; /* Borders */
+    --primary-400: #2f81f7; /* Brand blue */
+    --primary-500: #58a6ff; /* Light blue */
+
+    /* Secondary Colors (Accent) */
+    --secondary-400: #3fb950; /* Success green */
+    --secondary-500: #56d364; /* Light green */
+    --secondary-600: #7ee787; /* Bright green */
+
+    /* Tertiary Colors (Purple accent) */
+    --tertiary-400: #a371f7;
+    --tertiary-500: #bc8cff;
+
+    /* Status Colors */
+    --success: #3fb950;
+    --error: #f85149;
+    --warning: #d29922;
+    --info: #2f81f7;
+
+    /* Text Colors */
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-tertiary: #6e7681;
   }
-}
 
-.no-spinners {
-  -moz-appearance: textfield; /* Firefox */
-}
+  @media (prefers-color-scheme: light) {
+    :root {
+      --background: #1c201c;
+      --foreground: #ededed;
+    }
+  }
 
-.no-spinners::-webkit-outer-spin-button,
-.no-spinners::-webkit-inner-spin-button {
+  .no-spinners {
+    -moz-appearance: textfield; /* Firefox */
+  }
+
+  .no-spinners::-webkit-outer-spin-button,
+  .no-spinners::-webkit-inner-spin-button {
     -webkit-appearance: none; /* Chrome, Safari, Edge, Opera */
     margin: 0;
-}
+  }
 
-body {
-  color: var(--text-primary);
-  background: var(--primary-50);
-  font-family: Arial, Helvetica, sans-serif;
-  margin: 0;
-  padding: 0;
-}
+  body {
+    color: var(--text-primary);
+    background: var(--primary-50);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
 
-/* Custom Scrollbar Styles */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #3f3f46 transparent;
-}
+  /* Custom Scrollbar Styles */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 transparent;
+  }
 
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
 
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-*::-webkit-scrollbar-thumb {
-  background-color: #3f3f46;
-  border-radius: 4px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
+  *::-webkit-scrollbar-thumb {
+    background-color: #3f3f46;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
 
-*::-webkit-scrollbar-thumb:hover {
-  background-color: #52525b;
-}
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #52525b;
+  }
 
-/* Reusable Component Styles */
+  /* Reusable Component Styles */
+}
 @layer components {
   /* Card/Panel components - TradingView style */
   .card,

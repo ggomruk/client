@@ -51,7 +51,7 @@ const ToastItem: React.FC<{ toast: Toast; onClose: () => void }> = ({ toast, onC
       className={`flex items-center gap-3 p-4 rounded-lg shadow-lg border backdrop-blur-sm animate-slide-in-right ${getStyles(toast.type)}`}
       style={{ minWidth: '300px', maxWidth: '400px' }}
     >
-      <div className="flex-shrink-0">
+      <div className="shrink-0">
         {getIcon(toast.type)}
       </div>
       <div className="flex-1 text-sm font-medium">
@@ -59,7 +59,7 @@ const ToastItem: React.FC<{ toast: Toast; onClose: () => void }> = ({ toast, onC
       </div>
       <button
         onClick={onClose}
-        className="flex-shrink-0 p-1 hover:bg-white/20 rounded transition-all duration-200"
+        className="shrink-0 p-1 hover:bg-white/20 rounded transition-all duration-200"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

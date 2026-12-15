@@ -63,11 +63,11 @@ export function Button({
   const baseClasses = "rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2";
   
   const variantClasses = {
-    primary: "bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] text-white hover:opacity-90 shadow-lg",
+    primary: "bg-linear-to-r from-[#7c3aed] to-[#06b6d4] text-white hover:opacity-90 shadow-lg",
     secondary: "bg-[#27272a] text-[#fafafa] hover:bg-[#3f3f46] border border-[#3f3f46]",
     outline: "bg-transparent text-[#fafafa] border-2 border-[#7c3aed] hover:bg-[#7c3aed]/10",
     ghost: "bg-transparent text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#fafafa]",
-    danger: "bg-gradient-to-r from-red-600 to-red-500 text-white hover:opacity-90"
+    danger: "bg-linear-to-r from-red-600 to-red-500 text-white hover:opacity-90"
   };
   
   const sizeClasses = {

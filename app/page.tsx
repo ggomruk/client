@@ -20,7 +20,7 @@ export default function Home() {
   }, [router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-blue-50 to-indigo-100">
       <div className="text-center">
         <svg
           className="animate-spin h-12 w-12 text-indigo-600 mx-auto mb-4"

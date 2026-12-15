@@ -239,14 +239,14 @@ export default function StrategyBuilder() {
   return (
     <div className="flex flex-col h-full bg-[#18181b]">
       {/* Header & Stepper */}
-      <div className="px-4 py-4 border-b border-[#3f3f46] flex-shrink-0 bg-[#18181b] z-20">
+      <div className="px-4 py-4 border-b border-[#3f3f46] shrink-0 bg-[#18181b] z-20">
         <h3 className="text-base font-semibold text-text-primary flex items-center gap-2 mb-4">
           🧪 Strategy Builder
         </h3>
         
         {/* Progress Steps */}
         <div className="relative flex items-center justify-between px-2">
-           <div className="absolute top-1/2 left-0 w-full h-0.5 bg-[#27272a] -z-0" />
+           <div className="absolute top-1/2 left-0 w-full h-0.5 bg-[#27272a] z-0" />
            {steps.map((step) => {
              const isActive = step.id === currentStep;
              const isCompleted = step.id < currentStep;
@@ -352,7 +352,7 @@ export default function StrategyBuilder() {
             {validationError && (
               <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3 animate-pulse">
                 <div className="flex items-start gap-2">
-                  <X className="w-4 h-4 text-yellow-500 mt-0.5 flex-shrink-0" />
+                  <X className="w-4 h-4 text-yellow-500 mt-0.5 shrink-0" />
                   <p className="text-xs text-yellow-500 font-medium">{validationError}</p>
                 </div>
               </div>
@@ -469,7 +469,7 @@ export default function StrategyBuilder() {
 
             {error && (
               <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-2.5 flex items-start gap-2">
-                <X className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                <X className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
                 <p className="text-xs text-red-500">{error}</p>
               </div>
             )}
@@ -486,7 +486,7 @@ export default function StrategyBuilder() {
       </div>
 
       {/* Footer Navigation */}
-      <div className="p-4 border-t border-[#3f3f46] bg-[#18181b] flex-shrink-0 flex gap-3">
+      <div className="p-4 border-t border-[#3f3f46] bg-[#18181b] shrink-0 flex gap-3">
          {currentStep > 1 && currentStep < 4 && (
             <button 
                 onClick={() => setCurrentStep(prev => prev - 1)}
@@ -500,7 +500,7 @@ export default function StrategyBuilder() {
              <button 
                 onClick={() => setCurrentStep(prev => prev + 1)}
                 disabled={currentStep === 2 && !!validationError}
-                className="flex-1 py-2 rounded-lg bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] hover:opacity-90 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 py-2 rounded-lg bg-linear-to-r from-[#7c3aed] to-[#06b6d4] hover:opacity-90 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 Next Step <ChevronRight size={14} />
             </button>
@@ -508,7 +508,7 @@ export default function StrategyBuilder() {
             <button
                 onClick={runBacktest}
                 disabled={isRunning || !!validationError}
-                className="flex-1 py-2 rounded-lg bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] hover:opacity-90 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 py-2 rounded-lg bg-linear-to-r from-[#7c3aed] to-[#06b6d4] hover:opacity-90 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {isRunning ? (
                     <>
@@ -528,7 +528,7 @@ export default function StrategyBuilder() {
                     clearResults();
                     setCurrentStep(1);
                 }}
-                className="flex-1 py-2 rounded-lg bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] hover:opacity-90 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2"
+                className="flex-1 py-2 rounded-lg bg-linear-to-r from-[#7c3aed] to-[#06b6d4] hover:opacity-90 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2"
             >
                 <Play className="w-3.5 h-3.5" />
                 <span>New Simulation</span>

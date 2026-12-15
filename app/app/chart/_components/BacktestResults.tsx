@@ -208,7 +208,7 @@ Leverage,${result.leverageApplied}x`;
                           <CardTitle className="text-base font-medium text-zinc-300">Equity Curve</CardTitle>
                         </CardHeader>
                         <CardContent className="h-[300px] flex items-center justify-center border-t border-zinc-800/50 relative overflow-hidden">
-                          <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/50 to-transparent pointer-events-none" />
+                          <div className="absolute inset-0 bg-linear-to-t from-zinc-900/50 to-transparent pointer-events-none" />
                           <div className="text-zinc-500 flex flex-col items-center gap-2">
                             <BarChart2 className="w-8 h-8 opacity-50" />
                             <span className="text-sm">Chart visualization requires historical data points</span>

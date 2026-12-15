@@ -6,12 +6,12 @@ export function PortfolioSidebar() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-gradient-to-br from-[#7c3aed] to-[#06b6d4] rounded-lg flex items-center justify-center shadow-lg">
+          <div className="w-7 h-7 bg-linear-to-br from-[#7c3aed] to-[#06b6d4] rounded-lg flex items-center justify-center shadow-lg">
             <Activity className="w-4 h-4 text-white" />
           </div>
           <span className="text-[#fafafa] font-semibold">Performance</span>
         </div>
-        <button className="px-3 py-1.5 bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] text-white text-xs rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1 shadow-lg">
+        <button className="px-3 py-1.5 bg-linear-to-r from-[#7c3aed] to-[#06b6d4] text-white text-xs rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1 shadow-lg">
           <Plus className="w-3 h-3" />
           New Test
         </button>
@@ -29,7 +29,7 @@ export function PortfolioSidebar() {
       <div className="space-y-4">
         {/* Main P/L Card */}
         <div className="glass rounded-xl p-4 relative overflow-hidden hover-glow">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-full blur-3xl"></div>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-full blur-3xl"></div>
           <div className="flex items-center justify-between mb-2 relative z-10">
             <span className="text-xs text-[#a1a1aa] font-medium">Total Profit/Loss</span>
             <Activity className="w-4 h-4 text-[#06b6d4]" />
@@ -89,7 +89,7 @@ export function PortfolioSidebar() {
               <span className="text-green-400 font-semibold">854 (68.5%)</span>
             </div>
             <div className="w-full h-2 bg-[#27272a] rounded-full overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-[#7c3aed] to-[#06b6d4]" style={{ width: '68.5%' }}></div>
+              <div className="h-full bg-linear-to-r from-[#7c3aed] to-[#06b6d4]" style={{ width: '68.5%' }}></div>
             </div>
           </div>
         </div>

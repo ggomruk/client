@@ -22,7 +22,7 @@ export function Sidebar() {
       {/* Header */}
       <div className="p-4 border-b border-[#3f3f46]">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-[#7c3aed] to-[#06b6d4] rounded-lg flex items-center justify-center">
+          <div className="w-8 h-8 bg-linear-to-br from-[#7c3aed] to-[#06b6d4] rounded-lg flex items-center justify-center">
             <TrendingUp className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -40,7 +40,7 @@ export function Sidebar() {
               key={index}
               className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-all duration-300 ${
                 item.active
-                  ? "bg-gradient-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 text-[#fafafa] border border-[#7c3aed]/30"
+                  ? "bg-linear-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 text-[#fafafa] border border-[#7c3aed]/30"
                   : "text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#fafafa]"
               }`}
             >
@@ -49,7 +49,7 @@ export function Sidebar() {
                 <span className="text-sm">{item.label}</span>
               </div>
               {item.badge && (
-                <span className="text-xs px-1.5 py-0.5 rounded bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] text-white">
+                <span className="text-xs px-1.5 py-0.5 rounded bg-linear-to-r from-[#7c3aed] to-[#06b6d4] text-white">
                   {item.badge}
                 </span>
               )}
@@ -64,7 +64,7 @@ export function Sidebar() {
           {watchlistAssets.map((asset, index) => (
             <div key={index} className="py-3 border-b border-[#3f3f46] last:border-0 hover:bg-[#27272a]/50 rounded-lg px-2 transition-colors">
               <div className="flex items-center gap-3">
-                <div className={`w-8 h-8 bg-gradient-to-br ${asset.color} rounded-lg flex items-center justify-center text-white text-xs font-bold shadow-lg`}>
+                <div className={`w-8 h-8 bg-linear-to-br ${asset.color} rounded-lg flex items-center justify-center text-white text-xs font-bold shadow-lg`}>
                   {asset.icon.slice(0, 1)}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -80,7 +80,7 @@ export function Sidebar() {
       {/* Footer CTA */}
       <div className="p-3 border-t border-[#3f3f46]">
         <div className="glass rounded-lg p-3 relative overflow-hidden hover-glow">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#7c3aed]/20 to-[#06b6d4]/20"></div>
+          <div className="absolute inset-0 bg-linear-to-br from-[#7c3aed]/20 to-[#06b6d4]/20"></div>
           <div className="flex items-start gap-2 relative z-10">
             <Zap className="w-4 h-4 text-[#06b6d4] mt-0.5" />
             <div>

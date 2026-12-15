@@ -242,7 +242,7 @@ export default function WalkForwardPage() {
         {result && (
           <div className="space-y-6 animate-fadeIn">
             {/* Overfitting Assessment Card */}
-            <Card variant="glass" className={`p-6 bg-gradient-to-r ${severityColors[result.severity].bg} relative overflow-hidden`}>
+            <Card variant="glass" className={`p-6 bg-linear-to-r ${severityColors[result.severity].bg} relative overflow-hidden`}>
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xl font-bold text-[#fafafa] flex items-center gap-2">
                   Overfitting Assessment

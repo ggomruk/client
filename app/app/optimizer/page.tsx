@@ -653,7 +653,7 @@ export default function OptimizerPage() {
                 </p>
                 <div className="h-2 bg-[#27272a] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] transition-all duration-300 animate-shimmer"
+                    className="h-full bg-linear-to-r from-[#7c3aed] to-[#06b6d4] transition-all duration-300 animate-shimmer"
                     style={{ width: `${progress}%` }}
                   ></div>
                 </div>
@@ -667,7 +667,7 @@ export default function OptimizerPage() {
           <div ref={resultsRef} className="space-y-6 animate-fadeIn">
             {/* Best Configuration Card */}
             <Card variant="glass" className="p-6 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-full blur-3xl"></div>
+              <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-full blur-3xl"></div>
               
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-6">
@@ -677,7 +677,7 @@ export default function OptimizerPage() {
 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {Object.entries(bestResult.parameters).map(([key, value]) => (
-                    <span key={key} className="px-3 py-1.5 bg-gradient-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 border border-[#7c3aed]/30 rounded-lg text-sm text-[#fafafa]">
+                    <span key={key} className="px-3 py-1.5 bg-linear-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 border border-[#7c3aed]/30 rounded-lg text-sm text-[#fafafa]">
                       {key}: <span className="font-bold">{value}</span>
                     </span>
                   ))}
@@ -746,7 +746,7 @@ export default function OptimizerPage() {
                       <tr
                         key={index}
                         className={`border-b border-[#3f3f46] hover:bg-[#27272a]/30 transition-colors
-                          ${index === 0 ? "bg-gradient-to-r from-[#7c3aed]/10 to-[#06b6d4]/10" : ""}`}
+                          ${index === 0 ? "bg-linear-to-r from-[#7c3aed]/10 to-[#06b6d4]/10" : ""}`}
                       >
                         <td className="py-3 px-4">
                           <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold

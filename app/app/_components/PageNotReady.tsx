@@ -27,7 +27,7 @@ export function PageNotReady({
       <Card variant="glass" className="max-w-lg w-full p-8 text-center">
         {/* Animated Icon */}
         <div className="relative mx-auto w-24 h-24 mb-6">
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-full animate-pulse" />
+          <div className="absolute inset-0 bg-linear-to-br from-purple-500/20 to-blue-500/20 rounded-full animate-pulse" />
           <div className="absolute inset-2 bg-[#18181b] rounded-full flex items-center justify-center">
             <Construction className="w-10 h-10 text-yellow-500 animate-bounce" />
           </div>
@@ -73,7 +73,7 @@ export function PageNotReady({
         {/* Progress Bar */}
         <div className="w-full bg-[#21262d] rounded-full h-2 mb-6 overflow-hidden">
           <div 
-            className="h-full bg-gradient-to-r from-purple-500 to-blue-500 rounded-full animate-pulse"
+            className="h-full bg-linear-to-r from-purple-500 to-blue-500 rounded-full animate-pulse"
             style={{ width: '45%' }}
           />
         </div>

@@ -190,7 +190,7 @@ export default function BacktestDetailsSheet({
                  {allStrategyParams.length > 0 && (
                    <div className="space-y-3">
                      <div className="text-xs font-semibold text-zinc-600 uppercase tracking-wider">Strategy Parameters</div>
-                     <div className="grid grid-cols-2 gap-x-6 gap-y-3 bg-gradient-to-br from-violet-950/20 to-cyan-950/20 p-4 rounded-lg border border-violet-800/30">
+                     <div className="grid grid-cols-2 gap-x-6 gap-y-3 bg-linear-to-br from-violet-950/20 to-cyan-950/20 p-4 rounded-lg border border-violet-800/30">
                         {allStrategyParams.map((param, idx) => (
                            <ParamRow key={idx} label={param.label} value={String(param.value)} />
                         ))}

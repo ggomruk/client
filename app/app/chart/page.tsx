@@ -40,11 +40,11 @@ export default function ChartPage() {
     <PanelProvider>
       <div className="flex-1 bg-[#09090b] flex flex-col h-screen lg:overflow-hidden overflow-y-auto">
       {/* Page Header */}
-      <div className="p-4 md:p-6 border-b border-[#3f3f46] flex-shrink-0">
+      <div className="p-4 md:p-6 border-b border-[#3f3f46] shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div>
-              <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent mb-1 md:mb-2">
+              <h1 className="text-2xl md:text-3xl font-bold bg-linear-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent mb-1 md:mb-2">
                 Trading Charts
               </h1>
               <p className="text-xs md:text-sm text-[#a1a1aa]">Real-time price charts and market data</p>
@@ -54,13 +54,13 @@ export default function ChartPage() {
       </div>
 
       {/* Mobile Pair Selector */}
-      <div className="lg:hidden border-b border-[#3f3f46] bg-[#18181b] flex-shrink-0">
+      <div className="lg:hidden border-b border-[#3f3f46] bg-[#18181b] shrink-0">
         <div className="flex overflow-x-auto p-2 gap-2 no-scrollbar">
           {tradingPairs.map((pair) => (
             <button
               key={pair.symbol}
               onClick={() => setSymbol(pair.symbol)}
-              className={`flex-shrink-0 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+              className={`shrink-0 px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
                 selectedPair === pair.symbol
                   ? "bg-[#7c3aed] text-white"
                   : "bg-[#27272a] text-[#a1a1aa] hover:bg-[#3f3f46] hover:text-[#fafafa]"
@@ -100,7 +100,7 @@ export default function ChartPage() {
                     }}
                     className={`w-full p-2 rounded-lg transition-all ${
                       selectedPair === item.symbol
-                        ? "bg-gradient-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 border border-[#7c3aed]/30"
+                        ? "bg-linear-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 border border-[#7c3aed]/30"
                         : "hover:bg-[#27272a]"
                     }`}
                   >
@@ -121,7 +121,7 @@ export default function ChartPage() {
         {/* Main Chart Area */}
         <div className="flex-1 flex flex-col bg-[#09090b] min-w-0">
           {/* Pair Info */}
-          <div className="bg-[#18181b] border-b border-[#3f3f46] p-3 md:p-4 flex-shrink-0">
+          <div className="bg-[#18181b] border-b border-[#3f3f46] p-3 md:p-4 shrink-0">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-6">
               <div>
                 <div className="flex items-center gap-2">

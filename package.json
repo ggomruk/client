@@ -54,6 +54,7 @@
     "react-day-picker": "^9.13.2",
     "react-dom": "^19.2.4",
     "react-hook-form": "^7.71.2",
+    "react-is": "^19.3.1",
     "react-loading-skeleton": "^3.5.0",
     "react-resizable-panels": "^4.6.5",
     "react-tailwindcss-datepicker": "^2.0.0",
@@ -65,13 +66,14 @@
     "vaul": "^1.1.2"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^25.3.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@typescript-eslint/eslint-plugin": "^8.56.1",
     "@typescript-eslint/parser": "^8.56.1",
     "eslint": "^10.0.2",
-    "eslint-config-next": "^12.0.4",
+    "eslint-config-next": "^16.5.1",
     "postcss": "^8",
     "tailwindcss": "^4.2.1",
     "typescript": "^5.9.3"

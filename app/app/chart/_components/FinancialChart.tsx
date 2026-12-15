@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useRef, useEffect, useState } from 'react'
-import { createChart, ColorType, LineStyle, CrosshairMode, IChartApi, ISeriesApi, CandlestickData, LineData, UTCTimestamp, HistogramData, MouseEventParams } from "lightweight-charts";
+import { createChart, createSeriesMarkers, CandlestickSeries, HistogramSeries, LineSeries, ColorType, LineStyle, CrosshairMode, IChartApi, ISeriesApi, ISeriesMarkersPluginApi, SeriesMarker, Time, CandlestickData, LineData, UTCTimestamp, HistogramData, MouseEventParams } from "lightweight-charts";
 import { useWebsocket } from '../../_provider/binance.websocket';
 import { usePanel } from '../../_provider/panel.context';
 import { useBacktest } from '../../_provider/backtest.context';
@@ -37,6 +37,7 @@ const FinancialChart = () => {
     const chartContainerRef = useRef<HTMLDivElement|null>(null);
     const chartRef = useRef<IChartApi|null>(null);
     const candleSeriesRef = useRef<ISeriesApi<"Candlestick">|null>(null);
+    const candleMarkersRef = useRef<ISeriesMarkersPluginApi<Time>|null>(null);
     const volumeSeriesRef = useRef<ISeriesApi<"Histogram">|null>(null);
     const selectionSeriesRef = useRef<ISeriesApi<"Histogram">|null>(null);
     const indicatorRefs = useRef<Map<string, ISeriesApi<"Line">>>(new Map());
@@ -310,7 +311,7 @@ const FinancialChart = () => {
             },
         });
 
-        const candlestickSeries = chart.addCandlestickSeries({
+        const candlestickSeries = chart.addSeries(CandlestickSeries, {
             upColor: '#10B981',
             downColor: '#EF4444',
             borderVisible: false,
@@ -318,7 +319,7 @@ const FinancialChart = () => {
             wickDownColor: '#EF4444',
         });
 
-        const volumeSeries = chart.addHistogramSeries({
+        const volumeSeries = chart.addSeries(HistogramSeries, {
             color: '#26a69a',
             priceFormat: {
                 type: 'volume',
@@ -334,7 +335,7 @@ const FinancialChart = () => {
         });
 
         // Selection Overlay Series
-        const selectionSeries = chart.addHistogramSeries({
+        const selectionSeries = chart.addSeries(HistogramSeries, {
             color: 'rgba(99, 102, 241, 0.4)', // Indigo-500 with opacity
             priceScaleId: 'selection_overlay',
             priceFormat: { type: 'custom', formatter: () => '' },
@@ -347,6 +348,7 @@ const FinancialChart = () => {
 
         chartRef.current = chart;
         candleSeriesRef.current = candlestickSeries;
+        candleMarkersRef.current = createSeriesMarkers(candlestickSeries, []);
         volumeSeriesRef.current = volumeSeries;
         selectionSeriesRef.current = selectionSeries;
 
@@ -372,6 +374,7 @@ const FinancialChart = () => {
                 chartRef.current.remove();
                 chartRef.current = null;
             }
+            candleMarkersRef.current = null;
         };
     }, []);
 
@@ -512,15 +515,15 @@ const FinancialChart = () => {
                 try {
                     if (key === 'bollinger') {
                         // Create 3 lines for Bollinger
-                         const upper = chart.addLineSeries({ color: config.color, lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
-                         const middle = chart.addLineSeries({ color: config.color, lineWidth: 1, lineStyle: LineStyle.Dashed, priceLineVisible: false, lastValueVisible: false }); // Making middle dotted or dashed
-                         const lower = chart.addLineSeries({ color: config.color, lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
+                         const upper = chart.addSeries(LineSeries, { color: config.color, lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
+                         const middle = chart.addSeries(LineSeries, { color: config.color, lineWidth: 1, lineStyle: LineStyle.Dashed, priceLineVisible: false, lastValueVisible: false }); // Making middle dotted or dashed
+                         const lower = chart.addSeries(LineSeries, { color: config.color, lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
                          
                          indicatorRefs.current.set(`${key}_upper`, upper);
                          indicatorRefs.current.set(`${key}_middle`, middle);
                          indicatorRefs.current.set(`${key}_lower`, lower);
                     } else {
-                        const series = chart.addLineSeries({
+                        const series = chart.addSeries(LineSeries, {
                             color: config.color,
                             lineWidth: 2,
                             priceLineVisible: false,
@@ -911,9 +914,9 @@ const FinancialChart = () => {
 
     // Update all markers (Trade + Selection)
     useEffect(() => {
-        if (!candleSeriesRef.current) return;
+        if (!candleMarkersRef.current) return;
         
-        let allMarkers: any[] = [];
+        let allMarkers: SeriesMarker<Time>[] = [];
         
         // Add Trade Markers
         if (tradeMarkers.length > 0) {
@@ -954,9 +957,9 @@ const FinancialChart = () => {
         // Sort and Set
         if (allMarkers.length > 0) {
             allMarkers.sort((a, b) => (a.time as number) - (b.time as number));
-            candleSeriesRef.current.setMarkers(allMarkers);
+            candleMarkersRef.current.setMarkers(allMarkers);
         } else {
-             candleSeriesRef.current.setMarkers([]);
+             candleMarkersRef.current.setMarkers([]);
         }
 
     }, [tradeMarkers, isSelectingDate, selectionStart, selectionEnd]);

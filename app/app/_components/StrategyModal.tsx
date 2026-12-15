@@ -64,7 +64,7 @@ const StrategyModal: React.FC<StrategyModalProps> = ({ onClose, handleStrategyCh
                         style={{ transform: `translateX(-${selectedStrategy !== null ? 100 : 0}%)` }}
                     >
                         {/* Step 1: Strategy Selection */}
-                        <div className="w-full flex-shrink-0 p-5">
+                        <div className="w-full shrink-0 p-5">
                             <p className="text-xs text-muted mb-4">Choose a trading strategy to configure</p>
                             <div className="space-y-2 max-h-96 overflow-y-auto">
                                 {strategyList.map((strategy: Strategy, index) => (
@@ -93,7 +93,7 @@ const StrategyModal: React.FC<StrategyModalProps> = ({ onClose, handleStrategyCh
                         </div>
 
                         {/* Step 2: Parameter Configuration */}
-                        <div className="w-full flex-shrink-0 p-5">
+                        <div className="w-full shrink-0 p-5">
                             {(selectedStrategy && userStrategy) && (
                                 <>
                                     <div className="mb-4">

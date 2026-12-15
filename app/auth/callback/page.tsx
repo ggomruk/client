@@ -126,7 +126,7 @@ function AuthCallbackContent() {
         <div className="bg-[#18181b]/80 backdrop-blur-xl border border-[#3f3f46] rounded-2xl p-8 shadow-2xl text-center">
             
             <div className="mb-6 flex justify-center">
-                <div className="w-16 h-16 bg-gradient-to-br from-[#7c3aed] to-[#06b6d4] rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+                <div className="w-16 h-16 bg-linear-to-br from-[#7c3aed] to-[#06b6d4] rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30">
                   <TrendingUp className="w-8 h-8 text-white" />
                 </div>
             </div>

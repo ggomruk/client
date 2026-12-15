@@ -27,24 +27,24 @@ interface QuickStat {
 }
 
 const PAIRS = [
-  { symbol: 'BTCUSDT', name: 'Bitcoin', subtitle: 'BTC/USDT', iconColor: 'text-orange-500', icon: 'images/btc.svg', iconBg: 'bg-gradient-to-br from-orange-500/20 to-orange-600/20', chartColor: '#f97316' },
-  { symbol: 'ETHUSDT', name: 'Ethereum', subtitle: 'ETH/USDT', iconColor: 'text-purple-500', icon: 'images/eth.svg', iconBg: 'bg-gradient-to-br from-purple-500/20 to-purple-600/20', chartColor: '#7c3aed' },
-  { symbol: 'BNBUSDT', name: 'BNB Chain', subtitle: 'BNB/USDT', iconColor: 'text-yellow-500', icon: 'images/bnb.svg', iconBg: 'bg-gradient-to-br from-yellow-500/20 to-yellow-600/20', chartColor: '#eab308' },
-  { symbol: 'SOLUSDT', name: 'Solana', subtitle: 'SOL/USDT', iconColor: 'text-teal-500', icon: 'images/sol.svg', iconBg: 'bg-gradient-to-br from-teal-500/20 to-teal-600/20', chartColor: '#14b8a6' },
+  { symbol: 'BTCUSDT', name: 'Bitcoin', subtitle: 'BTC/USDT', iconColor: 'text-orange-500', icon: 'images/btc.svg', iconBg: 'bg-linear-to-br from-orange-500/20 to-orange-600/20', chartColor: '#f97316' },
+  { symbol: 'ETHUSDT', name: 'Ethereum', subtitle: 'ETH/USDT', iconColor: 'text-purple-500', icon: 'images/eth.svg', iconBg: 'bg-linear-to-br from-purple-500/20 to-purple-600/20', chartColor: '#7c3aed' },
+  { symbol: 'BNBUSDT', name: 'BNB Chain', subtitle: 'BNB/USDT', iconColor: 'text-yellow-500', icon: 'images/bnb.svg', iconBg: 'bg-linear-to-br from-yellow-500/20 to-yellow-600/20', chartColor: '#eab308' },
+  { symbol: 'SOLUSDT', name: 'Solana', subtitle: 'SOL/USDT', iconColor: 'text-teal-500', icon: 'images/sol.svg', iconBg: 'bg-linear-to-br from-teal-500/20 to-teal-600/20', chartColor: '#14b8a6' },
 ];
 
 const ALL_PAIRS = [
-  { symbol: 'BTCUSDT', name: 'Bitcoin', subtitle: 'BTC/USDT', icon: 'images/btc.svg', iconBg: 'bg-gradient-to-br from-orange-500/20 to-orange-600/20', chartColor: '#f97316' },
-  { symbol: 'ETHUSDT', name: 'Ethereum', subtitle: 'ETH/USDT', icon: 'images/eth.svg', iconBg: 'bg-gradient-to-br from-purple-500/20 to-purple-600/20', chartColor: '#7c3aed' },
-  { symbol: 'BNBUSDT', name: 'BNB Chain', subtitle: 'BNB/USDT', icon: 'images/bnb.svg', iconBg: 'bg-gradient-to-br from-yellow-500/20 to-yellow-600/20', chartColor: '#eab308' },
-  { symbol: 'SOLUSDT', name: 'Solana', subtitle: 'SOL/USDT', icon: 'images/sol.svg', iconBg: 'bg-gradient-to-br from-teal-500/20 to-teal-600/20', chartColor: '#14b8a6' },
-  { symbol: 'XRPUSDT', name: 'XRP', subtitle: 'XRP/USDT', icon: 'images/xrp.svg', iconBg: 'bg-gradient-to-br from-gray-500/20 to-gray-600/20', chartColor: '#6b7280' },
-  { symbol: 'ADAUSDT', name: 'Cardano', subtitle: 'ADA/USDT', icon: 'images/ada.svg', iconBg: 'bg-gradient-to-br from-blue-500/20 to-blue-600/20', chartColor: '#3b82f6' },
-  { symbol: 'DOGEUSDT', name: 'Dogecoin', subtitle: 'DOGE/USDT', icon: 'images/doge.svg', iconBg: 'bg-gradient-to-br from-amber-500/20 to-amber-600/20', chartColor: '#f59e0b' },
-  { symbol: 'AVAXUSDT', name: 'Avalanche', subtitle: 'AVAX/USDT', icon: 'images/avax.svg', iconBg: 'bg-gradient-to-br from-red-500/20 to-red-600/20', chartColor: '#ef4444' },
-  { symbol: 'SHIBUSDT', name: 'Shiba Inu', subtitle: 'SHIB/USDT', icon: 'images/shib.svg', iconBg: 'bg-gradient-to-br from-orange-400/20 to-orange-500/20', chartColor: '#fb923c' },
-  { symbol: 'LINKUSDT', name: 'Chainlink', subtitle: 'LINK/USDT', icon: 'images/link.svg', iconBg: 'bg-gradient-to-br from-blue-400/20 to-blue-500/20', chartColor: '#60a5fa' },
-  { symbol: 'TRXUSDT', name: 'TRON', subtitle: 'TRX/USDT', icon: 'images/trx.svg', iconBg: 'bg-gradient-to-br from-red-400/20 to-red-500/20', chartColor: '#f87171' },
+  { symbol: 'BTCUSDT', name: 'Bitcoin', subtitle: 'BTC/USDT', icon: 'images/btc.svg', iconBg: 'bg-linear-to-br from-orange-500/20 to-orange-600/20', chartColor: '#f97316' },
+  { symbol: 'ETHUSDT', name: 'Ethereum', subtitle: 'ETH/USDT', icon: 'images/eth.svg', iconBg: 'bg-linear-to-br from-purple-500/20 to-purple-600/20', chartColor: '#7c3aed' },
+  { symbol: 'BNBUSDT', name: 'BNB Chain', subtitle: 'BNB/USDT', icon: 'images/bnb.svg', iconBg: 'bg-linear-to-br from-yellow-500/20 to-yellow-600/20', chartColor: '#eab308' },
+  { symbol: 'SOLUSDT', name: 'Solana', subtitle: 'SOL/USDT', icon: 'images/sol.svg', iconBg: 'bg-linear-to-br from-teal-500/20 to-teal-600/20', chartColor: '#14b8a6' },
+  { symbol: 'XRPUSDT', name: 'XRP', subtitle: 'XRP/USDT', icon: 'images/xrp.svg', iconBg: 'bg-linear-to-br from-gray-500/20 to-gray-600/20', chartColor: '#6b7280' },
+  { symbol: 'ADAUSDT', name: 'Cardano', subtitle: 'ADA/USDT', icon: 'images/ada.svg', iconBg: 'bg-linear-to-br from-blue-500/20 to-blue-600/20', chartColor: '#3b82f6' },
+  { symbol: 'DOGEUSDT', name: 'Dogecoin', subtitle: 'DOGE/USDT', icon: 'images/doge.svg', iconBg: 'bg-linear-to-br from-amber-500/20 to-amber-600/20', chartColor: '#f59e0b' },
+  { symbol: 'AVAXUSDT', name: 'Avalanche', subtitle: 'AVAX/USDT', icon: 'images/avax.svg', iconBg: 'bg-linear-to-br from-red-500/20 to-red-600/20', chartColor: '#ef4444' },
+  { symbol: 'SHIBUSDT', name: 'Shiba Inu', subtitle: 'SHIB/USDT', icon: 'images/shib.svg', iconBg: 'bg-linear-to-br from-orange-400/20 to-orange-500/20', chartColor: '#fb923c' },
+  { symbol: 'LINKUSDT', name: 'Chainlink', subtitle: 'LINK/USDT', icon: 'images/link.svg', iconBg: 'bg-linear-to-br from-blue-400/20 to-blue-500/20', chartColor: '#60a5fa' },
+  { symbol: 'TRXUSDT', name: 'TRON', subtitle: 'TRX/USDT', icon: 'images/trx.svg', iconBg: 'bg-linear-to-br from-red-400/20 to-red-500/20', chartColor: '#f87171' },
 ];
 
 const AppPage = () => {
@@ -260,7 +260,7 @@ const AppPage = () => {
                                 style={{ animation: `scale-in 0.5s ease-out ${index * 0.1}s both` }}
                             >
                                 <div className="flex items-start justify-between mb-4">
-                                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
+                                    <div className={`w-12 h-12 rounded-xl bg-linear-to-br ${stat.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
                                         <Icon className="w-6 h-6 text-white" />
                                     </div>
                                     <div className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold ${

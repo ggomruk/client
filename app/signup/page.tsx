@@ -148,7 +148,7 @@ export default function SignupPage() {
 
           <div className="space-y-4">
             <div className="flex items-start gap-4 p-4 bg-[#18181b]/50 backdrop-blur-sm border border-[#3f3f46] rounded-lg hover:border-[#22c55e]/30 transition-colors">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 bg-linear-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-lg flex items-center justify-center shrink-0">
                 <CheckCircle className="w-5 h-5 text-[#22c55e]" />
               </div>
               <div>
@@ -158,7 +158,7 @@ export default function SignupPage() {
             </div>
 
             <div className="flex items-start gap-4 p-4 bg-[#18181b]/50 backdrop-blur-sm border border-[#3f3f46] rounded-lg hover:border-[#22c55e]/30 transition-colors">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 bg-linear-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-lg flex items-center justify-center shrink-0">
                 <CheckCircle className="w-5 h-5 text-[#22c55e]" />
               </div>
               <div>
@@ -168,7 +168,7 @@ export default function SignupPage() {
             </div>
 
             <div className="flex items-start gap-4 p-4 bg-[#18181b]/50 backdrop-blur-sm border border-[#3f3f46] rounded-lg hover:border-[#22c55e]/30 transition-colors">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 bg-linear-to-br from-[#7c3aed]/20 to-[#06b6d4]/20 rounded-lg flex items-center justify-center shrink-0">
                 <CheckCircle className="w-5 h-5 text-[#22c55e]" />
               </div>
               <div>
@@ -187,7 +187,7 @@ export default function SignupPage() {
             <div className="bg-[#18181b]/80 backdrop-blur-xl border border-[#3f3f46] rounded-2xl p-8 shadow-2xl">
               {/* Mobile branding */}
               <div className="md:hidden flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-gradient-to-br from-[#7c3aed] to-[#06b6d4] rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+                <div className="w-10 h-10 bg-linear-to-br from-[#7c3aed] to-[#06b6d4] rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30">
                   <TrendingUp className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -402,7 +402,7 @@ export default function SignupPage() {
                 <button
                   type="submit"
                   disabled={isLoading || !agreedToTerms}
-                  className="w-full bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] text-white py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-purple-500/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-linear-to-r from-[#7c3aed] to-[#06b6d4] text-white py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-purple-500/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
                     <>

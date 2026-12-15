@@ -45,7 +45,7 @@ export function NavigationBar({ activeTab: propActiveTab, onTabChange }: Navigat
           {/* Logo */}
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 md:w-9 md:h-9 rounded-lg flex items-center justify-center relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#7c3aed] to-[#06b6d4] opacity-100"></div>
+              <div className="absolute inset-0 bg-linear-to-br from-[#7c3aed] to-[#06b6d4] opacity-100"></div>
               <TrendingUp className="w-4 h-4 md:w-5 md:h-5 text-white relative z-10" />
             </div>
             <span className="text-lg md:text-xl font-bold gradient-text">stratyix</span>
@@ -68,7 +68,7 @@ export function NavigationBar({ activeTab: propActiveTab, onTabChange }: Navigat
                   <Icon className="w-4 h-4" />
                   <span>{tab.label}</span>
                   {activeTab === tab.id && (
-                    <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] rounded-full"></div>
+                    <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-linear-to-r from-[#7c3aed] to-[#06b6d4] rounded-full"></div>
                   )}
                 </button>
               );
@@ -80,7 +80,7 @@ export function NavigationBar({ activeTab: propActiveTab, onTabChange }: Navigat
         <div className="flex items-center gap-2 md:gap-3">
           {/* User Info - Hidden on small screens */}
           <div className="hidden md:flex items-center gap-2 bg-[#27272a] rounded-lg px-3 py-2 border border-[#3f3f46]">
-            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#7c3aed] to-[#06b6d4] flex items-center justify-center text-white text-xs font-semibold">
+            <div className="w-7 h-7 rounded-full bg-linear-to-br from-[#7c3aed] to-[#06b6d4] flex items-center justify-center text-white text-xs font-semibold">
               RC
             </div>
             <span className="text-sm text-[#fafafa]">Ryan Crawford</span>
@@ -103,7 +103,7 @@ export function NavigationBar({ activeTab: propActiveTab, onTabChange }: Navigat
           </button>
 
           {/* Logout Button - Hidden on mobile */}
-          <button className="hidden md:flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-[#7c3aed] to-[#06b6d4] text-white text-sm rounded-lg hover:opacity-90 transition-opacity">
+          <button className="hidden md:flex items-center gap-2 px-3 py-2 bg-linear-to-r from-[#7c3aed] to-[#06b6d4] text-white text-sm rounded-lg hover:opacity-90 transition-opacity">
             <LogOut className="w-4 h-4" />
             <span>Logout</span>
           </button>
@@ -134,7 +134,7 @@ export function NavigationBar({ activeTab: propActiveTab, onTabChange }: Navigat
                   onClick={() => handleTabChange(tab.id)}
                   className={`w-full px-4 py-3 text-sm transition-all duration-300 rounded-lg flex items-center gap-3 ${
                     activeTab === tab.id
-                      ? "bg-gradient-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 text-[#fafafa] border border-[#7c3aed]/30"
+                      ? "bg-linear-to-r from-[#7c3aed]/20 to-[#06b6d4]/20 text-[#fafafa] border border-[#7c3aed]/30"
                       : "text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#27272a]"
                   }`}
                 >
@@ -147,7 +147,7 @@ export function NavigationBar({ activeTab: propActiveTab, onTabChange }: Navigat
             {/* Mobile User Info */}
             <div className="pt-4 mt-4 border-t border-[#3f3f46]">
               <div className="flex items-center gap-3 px-4 py-3 bg-[#27272a] rounded-lg border border-[#3f3f46]">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7c3aed] to-[#06b6d4] flex items-center justify-center text-white text-sm font-semibold">
+                <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#7c3aed] to-[#06b6d4] flex items-center justify-center text-white text-sm font-semibold">
                   RC
                 </div>
                 <div>

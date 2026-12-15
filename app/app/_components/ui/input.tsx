@@ -107,7 +107,7 @@ export function Input({
             error ? "border-[#ff6467]" : focused ? "border-[#7c3aed] shadow-[0_0_0_3px_rgba(124,58,237,0.1)]" : "border-[#3f3f46]",
             disabled && "opacity-50 cursor-not-allowed",
             // Style the date picker calendar icon
-            isDateTimeType && "[color-scheme:dark]",
+            isDateTimeType && "scheme-dark",
             // Hide default spin buttons
             "[&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 [appearance:textfield]",
             className
