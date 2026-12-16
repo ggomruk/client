@@ -96,7 +96,8 @@ export const BacktestProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [selectedStrategy, setSelectedStrategy] = useState(defaultStrategy.symbol);
   const [strategyParams, setStrategyParams] = useState<StrategyParams>(defaultParams);
   
-  const [backtestParams, setBacktestParams] = useState<BacktestParams>({
+  // Lazy initializer: Date.now() runs once on mount, not on every render.
+  const [backtestParams, setBacktestParams] = useState<BacktestParams>(() => ({
     symbol: 'BTCUSDT',
     interval: '1d',
     startDate: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 90 days ago
@@ -109,7 +110,7 @@ export const BacktestProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         [defaultStrategy.symbol]: defaultParams,
       },
     },
-  });
+  }));
   
   const [isRunning, setIsRunning] = useState(false);
   const [result, setResult] = useState<BacktestResult | null>(null);
@@ -191,7 +192,12 @@ export const BacktestProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             fullResult = fullResult.result;
         }
         
-        const params = responseData.payload.params || {};
+        // The backtest document stores its inputs under backtestParams.
+        const params =
+          responseData.payload.backtestParams ||
+          responseData.payload.backtest?.backtestParams ||
+          responseData.payload.params ||
+          {};
 
         // Transform result to match BacktestResult interface
         const transformedResult: BacktestResult = {
@@ -200,9 +206,10 @@ export const BacktestProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             leverageApplied: data.summary?.leverageApplied || fullResult.leverage_applied || 1,
             totalReturn: data.summary?.totalReturn || 0,
             sharpeRatio: data.summary?.sharpeRatio || fullResult.performance?.sharpe || 0,
-            maxDrawdown: data.summary?.maxDrawdown || fullResult.performance?.max_drawdown || 0,
+            // summary values are percent; raw performance values are fractions
+            maxDrawdown: data.summary?.maxDrawdown ?? (fullResult.performance?.max_drawdown ?? 0) * 100,
             totalTrades: data.summary?.totalTrades || fullResult.performance?.trades || 0,
-            winRate: data.summary?.winRate || fullResult.performance?.win_rate || 0,
+            winRate: data.summary?.winRate ?? (fullResult.performance?.win_rate ?? 0) * 100,
             finalBalance: data.summary?.finalBalance || fullResult.levered_performance?.final_usdt_levered || 0,
             initialBalance: fullResult.performance?.initial_usdt || params.usdt || 0,
             startTime: params.startDate || new Date().toISOString(),

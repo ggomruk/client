@@ -181,7 +181,14 @@ const AppPage = () => {
     // Helper to format currency
     const formatPrice = (price: string) => {
         const p = parseFloat(price);
-        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(p);
+        // Sub-cent coins (e.g. SHIB) need more decimals or they all show $0.00.
+        const digits = p >= 1 ? 2 : p >= 0.01 ? 4 : 8;
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            minimumFractionDigits: 2,
+            maximumFractionDigits: digits,
+        }).format(p);
     };
 
     const formatVolume = (vol: string) => {
