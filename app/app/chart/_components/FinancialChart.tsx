@@ -168,7 +168,7 @@ const FinancialChart = () => {
     } | null>(null);
     
     // Cursor position for tooltip
-    const [cursorPosition, setCursorPosition] = useState<{ x: number; y: number } | null>(null);
+    const [cursorPosition, setCursorPosition] = useState<{ x: number; y: number; containerWidth: number } | null>(null);
     
     // volumeByTimeRef is maintained by normalizeCandles() so it always matches the candle timeline.
 
@@ -472,7 +472,8 @@ const FinancialChart = () => {
 
             // Get cursor position from the point parameter
             if (param.point) {
-                setCursorPosition({ x: param.point.x, y: param.point.y });
+                // Read the container width here (an event), not during render.
+                setCursorPosition({ x: param.point.x, y: param.point.y, containerWidth: chartContainerRef.current?.clientWidth || 0 });
             }
 
             setHoverOhlcv({
@@ -1062,7 +1063,7 @@ const FinancialChart = () => {
                         className="absolute px-3 py-2 rounded-lg text-xs font-medium tabular-nums pointer-events-none shadow-xl"
                         style={{
                             left: (() => {
-                                const containerWidth = chartContainerRef.current?.clientWidth || 0;
+                                const containerWidth = cursorPosition.containerWidth;
                                 const tooltipWidth = 200; // Min width defined below
                                 const margin = 15;
                                 const x = cursorPosition.x;
