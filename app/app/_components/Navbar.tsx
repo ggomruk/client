@@ -17,11 +17,11 @@ const Navbar = () => {
   const navItems = [
     { href: '/app', label: 'Dashboard', icon: <DashboardIcon /> },
     { href: '/app/chart', label: 'Chart', icon: <ChartIcon /> },
-    { href: '/app/optimizer', label: 'Optimizer', icon: <OptimizerIcon /> },
+    // { href: '/app/optimizer', label: 'Optimizer', icon: <OptimizerIcon /> },
     { href: '/app/compare', label: 'Compare', icon: <CompareIcon /> },
     // { href: '/app/walkforward', label: 'Walk-Forward', icon: <WalkForwardIcon /> },
     { href: '/app/history', label: 'History', icon: <HistoryIcon /> },
-    { href: '/app/onchain', label: 'Onchain', icon: <OnchainIcon /> },
+    // { href: '/app/onchain', label: 'Onchain', icon: <OnchainIcon /> },
     { href: '/app/macro', label: 'Macro', icon: <Globe size={18} /> },
     { href: '/app/stocks', label: 'Stocks', icon: <LineChart size={18} /> },
   ];

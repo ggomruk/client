@@ -106,7 +106,7 @@ export default function StocksPage() {
         <button
           type="submit"
           disabled={loading}
-          className="h-10 rounded-lg bg-violet-600 px-4 text-sm text-white hover:bg-violet-500 disabled:opacity-50"
+          className="h-[48px] rounded-lg bg-violet-600 px-4 text-sm text-white hover:bg-violet-500 disabled:opacity-50"
         >
           {loading ? 'Loading…' : 'Look up'}
         </button>
