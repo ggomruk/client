@@ -154,6 +154,31 @@ class AuthService {
       };
     }
   }
+
+  /** Ask for a reset link. The reply is the same whether or not the email exists. */
+  async forgotPassword(email: string): Promise<GeneralResponse<null>> {
+    return this.postSimple('/auth/forgot-password', { email }, 'Could not send the reset email. Please try again.');
+  }
+
+  /** Set a new password with the token from the emailed link. */
+  async resetPassword(token: string, password: string): Promise<GeneralResponse<null>> {
+    return this.postSimple('/auth/reset-password', { token, password }, 'Could not reset the password. Please try again.');
+  }
+
+  private async postSimple(url: string, body: object, fallback: string): Promise<GeneralResponse<null>> {
+    try {
+      const response = await axiosInstance.post<GeneralResponse<null>>(url, body);
+      return response.data;
+    } catch (error: any) {
+      const msg = error.response?.data?.message;
+      return {
+        isOk: false,
+        errorCode: error.response?.data?.errorCode || 9001,
+        message: (Array.isArray(msg) ? msg[0] : msg) || fallback,
+        payload: null,
+      };
+    }
+  }
 }
 
 const authService = new AuthService();

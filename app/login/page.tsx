@@ -256,23 +256,13 @@ export default function LoginPage() {
                   </div>
                 </div>
 
-                {/* Remember & Forgot */}
-                <div className="flex items-center justify-between">
-                  <label className="flex items-center">
-                    <input
-                      type="checkbox"
-                      className="w-4 h-4 rounded border-[#3f3f46] bg-[#27272a] text-[#7c3aed] focus:ring-2 focus:ring-[#7c3aed] focus:ring-offset-0 cursor-pointer"
-                    />
-                    <span className="ml-2 text-sm text-[#a1a1aa]">
-                      Remember me
-                    </span>
-                  </label>
-                  <button
-                    type="button"
+                <div className="flex justify-end">
+                  <Link
+                    href="/forgot-password"
                     className="text-sm text-[#7c3aed] hover:text-[#06b6d4] transition-colors"
                   >
                     Forgot password?
-                  </button>
+                  </Link>
                 </div>
 
                 {/* Submit Button */}
