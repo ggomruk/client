@@ -17,6 +17,14 @@ const LEVEL_LABEL: Record<string, string> = {
   very_high: 'Very high',
 };
 
+/** 1 -> "1st", 2 -> "2nd", 11 -> "11th", 71 -> "71st". */
+export function ordinal(n: number): string {
+  const tens = n % 100;
+  if (tens >= 11 && tens <= 13) return `${n}th`;
+  const suffix = { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th';
+  return `${n}${suffix}`;
+}
+
 export default function IndicatorCard({ indicator, selected, onSelect }: Props) {
   if (indicator.error) {
     return (
@@ -69,7 +77,7 @@ export default function IndicatorCard({ indicator, selected, onSelect }: Props) 
             />
           </div>
           <p className="mt-1 text-[11px] text-zinc-500">
-            {Math.round(percentile)}th percentile of its history
+            {ordinal(Math.round(percentile))} percentile of its history
           </p>
         </div>
       )}

@@ -14,7 +14,7 @@ export const strategyList: Strategy[] = [
                 type: 'number', 
                 min: 5, 
                 max: 50, 
-                default: 50, 
+                default: 20, 
                 step: 1,
             },
             { 
@@ -23,7 +23,7 @@ export const strategyList: Strategy[] = [
                 type: 'number', 
                 min: 20, 
                 max: 250, 
-                default: 200, 
+                default: 50, 
                 step: 1,
             },
         ]

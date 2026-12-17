@@ -16,7 +16,7 @@ const tradingPairs = [
   { name: "Cardano", symbol: "ADAUSDT" },
   { name: "XRP", symbol: "XRPUSDT" },
   { name: "Dogecoin", symbol: "DOGEUSDT" },
-  { name: "Polygon", symbol: "MATICUSDT" },
+  { name: "Avalanche", symbol: "AVAXUSDT" },
 ];
 
 export default function ChartPage() {

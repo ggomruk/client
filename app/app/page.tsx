@@ -53,8 +53,6 @@ const AppPage = () => {
     const [stats, setStats] = useState<QuickStat[]>([
         { label: "Market Sentiment", value: "Loading...", change: "--", isPositive: true, icon: TrendingUp, color: "from-[#10b981] to-[#22c55e]" },
         { label: "Backtests Run", value: "0", change: "Last: --", isPositive: true, icon: Activity, color: "from-[#7c3aed] to-[#a855f7]" },
-        { label: "Optimizations", value: "0", change: "Idle", isPositive: true, icon: Cpu, color: "from-[#ec4899] to-[#f472b6]" },
-        { label: "Whale Activity", value: "0", change: "24h Count", isPositive: true, icon: Fish, color: "from-[#06b6d4] to-[#0ea5e9]" },
     ]);
 
     const [recentBacktest, setRecentBacktest] = useState<any>(null);
@@ -147,14 +145,6 @@ const AppPage = () => {
                         isPositive: backtestPositive, 
                         icon: Activity, 
                         color: "from-[#7c3aed] to-[#a855f7]" 
-                    },
-                    { 
-                        label: "Your Optimizations", 
-                        value: totalOpts, 
-                        change: optStatus, 
-                        isPositive: true, 
-                        icon: Cpu, 
-                        color: "from-[#ec4899] to-[#f472b6]" 
                     },
                     // { 
                     //     label: "Whale Activity", 
@@ -257,7 +247,7 @@ const AppPage = () => {
                 </div>
 
                 {/* Quick Stats Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     {stats.map((stat, index) => {
                         const Icon = stat.icon;
                         return (
