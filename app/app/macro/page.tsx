@@ -26,6 +26,8 @@ const startFor = (years: number) => {
   return d.toISOString().slice(0, 10);
 };
 
+const SHOW_REGIME = false;
+
 export default function MacroPage() {
   const [groups, setGroups] = useState<IndicatorGroup[]>([]);
   const [regime, setRegime] = useState<RegimeSummary | null>(null);
@@ -95,19 +97,23 @@ export default function MacroPage() {
         </button>
       </div>
 
-      <section className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-medium text-zinc-300">Current regime</h2>
-          {regime && (
-            <span className="text-[11px] text-zinc-500">
-              {regime.source === 'llm' ? 'Written by Claude' : 'Rule-based summary'}
-            </span>
-          )}
-        </div>
-        <p className="mt-2 text-sm leading-6 text-zinc-200">
-          {regime?.summary ?? (loading ? 'Loading…' : 'Regime summary is unavailable.')}
-        </p>
-      </section>
+      {/* Current regime hidden for now (rule-based text only until an
+          Anthropic key is set). Set SHOW_REGIME to true to bring it back. */}
+      {SHOW_REGIME && (
+        <section className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-medium text-zinc-300">Current regime</h2>
+            {regime && (
+              <span className="text-[11px] text-zinc-500">
+                {regime.source === 'llm' ? 'Written by Claude' : 'Rule-based summary'}
+              </span>
+            )}
+          </div>
+          <p className="mt-2 text-sm leading-6 text-zinc-200">
+            {regime?.summary ?? (loading ? 'Loading…' : 'Regime summary is unavailable.')}
+          </p>
+        </section>
+      )}
 
       {selected && (
         <section className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
