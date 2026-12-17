@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import styles from './Navbar.module.css';
 import LogoutButton from './LogoutButton';
+import { Globe, LineChart } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,6 +22,8 @@ const Navbar = () => {
     // { href: '/app/walkforward', label: 'Walk-Forward', icon: <WalkForwardIcon /> },
     { href: '/app/history', label: 'History', icon: <HistoryIcon /> },
     { href: '/app/onchain', label: 'Onchain', icon: <OnchainIcon /> },
+    { href: '/app/macro', label: 'Macro', icon: <Globe size={18} /> },
+    { href: '/app/stocks', label: 'Stocks', icon: <LineChart size={18} /> },
   ];
 
   const isActive = (href: string) => {
