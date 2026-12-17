@@ -72,8 +72,8 @@ function AuthCallbackContent() {
 
         const data = await response.json();
 
-        if (response.ok && data.success && data.data?.access_token) {
-          localStorage.setItem('token', data.data.access_token);
+        if (response.ok && data.isOk && data.payload?.access_token) {
+          localStorage.setItem('token', data.payload.access_token);
           setStatus('success');
           setMessage('Authentication successful! Redirecting to dashboard...');
           setTimeout(() => {
